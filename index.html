@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ffd6e0,#fce1ff,#d6f0ff);
+  color:#444;overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+.section{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;
+  transition:opacity 1s ease, transform 1s ease;
+}
+.hidden{opacity:0;transform:translateY(40px)}
+.show{opacity:1;transform:translateY(0)}
+
+h1{font-family:'Fredoka',sans-serif;font-size:3rem;color:#ff6b81}
+p{font-size:1.2rem;margin-top:10px}
+
+.meme{position:relative;width:320px;margin:25px 0;transition:transform .4s}
+.meme:hover{transform:scale(1.05)}
+.meme img{width:100%;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.meme-text{position:absolute;left:50%;transform:translateX(-50%);width:90%;font-weight:bold;color:white;text-shadow:2px 2px 6px rgba(0,0,0,.7)}
+.top{top:10px}.bottom{bottom:10px}
+
+button{
+  margin-top:20px;padding:14px 28px;border:none;border-radius:30px;
+  background:linear-gradient(135deg,#ff6b81,#ff9a9e);
+  color:white;font-weight:bold;cursor:pointer;transition:.3s;font-size:1rem;
+  box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+button:hover{transform:scale(1.1)}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(circle,#ff9a9e,#fbc2eb,#a6c1ee);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;opacity:0;pointer-events:none;transition:.6s;
+}
+.overlay.active{opacity:1;pointer-events:all}
+
+.surprise-text{
+  font-family:'Fredoka',sans-serif;
+  font-size:2.5rem;color:white;text-align:center;
+  animation:fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.heart{
+  position:absolute;font-size:20px;animation:float 5s linear forwards;
+}
+@keyframes float{
+  from{transform:translateY(100vh) scale(0.5);opacity:1}
+  to{transform:translateY(-10vh) scale(1.2);opacity:0}
+}
+
+.confetti{position:fixed;width:10px;height:10px;border-radius:50%;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(100vh) rotate(360deg);opacity:0}}
+
+.music-btn{
+  position:fixed;top:15px;right:15px;
+  background:white;border-radius:50%;padding:10px;cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.scroll{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);font-size:14px;opacity:.6}
+
+/* MINI GAME */
+.game-box{
+  width:320px;height:300px;
+  border-radius:20px;
+  background:white;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+  position:relative;
+  overflow:hidden;
+  margin-top:20px;
+}
+
+.heart-game{
+  position:absolute;
+  font-size:28px;
+  cursor:pointer;
+  user-select:none;
+}
+
+.score{
+  margin-top:10px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body onclick="clickHeart(event)">
+
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="section hidden">
+  <h1>Happy Birthday 🎂</h1>
+  <p>Scroll down for smiles, surprises, and a mini game 🎮</p>
+</div>
+
+<div class="section hidden">
+  <div class="meme">
+    <img src="https://i.imgflip.com/1bij.jpg">
+    <div class="meme-text top">IT'S YOUR BIRTHDAY 🎉</div>
+    <div class="meme-text bottom">TIME TO SHINE ✨</div>
+  </div>
+</div>
+
+<div class="section hidden">
+  <div class="meme">
+    <img src="https://i.imgflip.com/30b1gx.jpg">
+    <div class="meme-text top">ANOTHER YEAR OLDER</div>
+    <div class="meme-text bottom">BUT WAY COOLER 😎</div>
+  </div>
+</div>
+
+<div class="section hidden">
+  <div class="meme">
+    <img src="https://i.imgflip.com/26am.jpg">
+    <div class="meme-text top">CAKE MODE 🎂</div>
+    <div class="meme-text bottom">LET'S CELEBRATE 💖</div>
+  </div>
+</div>
+
+<!-- MINI GAME -->
+<div class="section hidden">
+  <h1>Mini Game 🎮</h1>
+  <p>Catch 10 sushi to unlock the surprise 🍣</p>
+
+  <div class="game-box" id="gameBox"></div>
+  <div class="score">Score: <span id="score">0</span>/10</div>
+</div>
+
+<div class="section hidden">
+  <h1>Final Surprise 🎁</h1>
+  <p id="unlockText">Unlock the surprise by playing 🎮</p>
+  <button id="surpriseBtn" disabled onclick="launchSurprise()">Open Surprise 💝</button>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="surprise-text">
+    🎉 Happy Birthday 🎉<br><br>
+    You are amazing, kind, and truly special 💙<br>
+    I’m lucky to have you as my best friend 🌟<br><br>
+    Wishing you endless happiness today and always 💫
+  </div>
+</div>
+
+<div class="scroll">⬇ scroll ⬇</div>
+
+<script>
+const observer=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')})
+})
+document.querySelectorAll('.hidden').forEach(e=>observer.observe(e))
+
+function clickHeart(e){spawnHeart(e.clientX,e.clientY)}
+
+function spawnHeart(x=window.innerWidth*Math.random(),y=window.innerHeight){
+  let h=document.createElement('div')
+  h.className='heart'
+  h.innerHTML=['💖','❤️','💗'][Math.floor(Math.random()*3)]
+  h.style.left=x+'px'
+  h.style.top=y+'px'
+  document.body.appendChild(h)
+  setTimeout(()=>h.remove(),5000)
+}
+
+function confetti(){
+  for(let i=0;i<150;i++){
+    let c=document.createElement('div')
+    c.className='confetti'
+    c.style.left=Math.random()*window.innerWidth+'px'
+    c.style.backgroundColor=randomColor()
+    c.style.animationDuration=(Math.random()*3+2)+'s'
+    document.body.appendChild(c)
+    setTimeout(()=>c.remove(),5000)
+  }
+}
+
+function randomColor(){
+  const colors=['#ff6b81','#feca57','#48dbfb','#1dd1a1','#fff']
+  return colors[Math.floor(Math.random()*colors.length)]
+}
+
+// MUSIC
+let playing=false
+function toggleMusic(){
+  const m=document.getElementById('bgMusic')
+  if(!playing){m.play();playing=true}else{m.pause();playing=false}
+}
+
+// MINI GAME
+let score=0
+const box=document.getElementById('gameBox')
+const scoreText=document.getElementById('score')
+const btn=document.getElementById('surpriseBtn')
+
+function spawnGameHeart(){
+  let h=document.createElement('div')
+  h.className='heart-game'
+  h.innerHTML='🍣'
+  h.style.left=Math.random()*260+'px'
+  h.style.top='0px'
+
+  let speed=2+Math.random()*3
+
+  let fall=setInterval(()=>{
+    h.style.top=h.offsetTop+speed+'px'
+    if(h.offsetTop>280){h.remove();clearInterval(fall)}
+  },20)
+
+  h.onclick=()=>{
+    score++
+    scoreText.innerText=score
+    h.remove()
+    clearInterval(fall)
+
+    if(score>=10){
+      btn.disabled=false
+      document.getElementById('unlockText').innerText="Surprise unlocked 🎉"
+    }
+  }
+
+  box.appendChild(h)
+}
+
+setInterval(()=>{
+  if(score<10) spawnGameHeart()
+},800)
+
+function launchSurprise(){
+  document.getElementById('overlay').classList.add('active')
+  confetti()
+}
+</script>
+
+</body>
+</html>
